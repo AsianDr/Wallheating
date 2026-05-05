@@ -1,0 +1,63 @@
+Loaded module: cuda/11.8
+CUDA available: True
+GPUs: [<numba.cuda.cudadrv.devices._DeviceContextManager object at 0x7f3679a14a90>]
+GPU name: b'Tesla V100-PCIE-16GB'
+Numba version: 0.58.1
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28173320: <cuda_debug> in cluster <dcc> Done
+
+Job <cuda_debug> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 16:19:57 2026
+Job was executed on host(s) <4*n-62-20-6>, in queue <gpuv100>, as user <s225676> in cluster <dcc> at Thu Apr  9 16:19:59 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 16:19:59 2026
+Terminated at Thu Apr  9 16:20:05 2026
+Results reported at Thu Apr  9 16:20:05 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J cuda_debug
+#BSUB -q gpuv100
+#BSUB -n 4
+#BSUB -W 00:10
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8192MB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -o /zhome/df/c/188675/hpc_ex1/wallheating/results/debug_cuda_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+python3 -c "
+from numba import cuda
+print('CUDA available:', cuda.is_available())
+print('GPUs:', cuda.gpus.lst)
+gpu = cuda.get_current_device()
+print('GPU name:', gpu.name)
+print('Numba version:', __import__('numba').__version__)
+"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   1.46 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   6 sec.
+    Turnaround time :                            8 sec.
+
+The output (if any) is above this job summary.
+

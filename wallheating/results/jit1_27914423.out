@@ -1,0 +1,52 @@
+Loaded module: cuda/11.8
+JIT CPU N=20, total_seconds=62.8810, per_instance=3.1441
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27914423: <wall_jit1> in cluster <dcc> Done
+
+Job <wall_jit1> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Feb 26 15:08:50 2026
+Job was executed on host(s) <n-62-11-62>, in queue <hpc>, as user <s225676> in cluster <dcc> at Thu Feb 26 15:08:51 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Thu Feb 26 15:08:51 2026
+Terminated at Thu Feb 26 15:10:11 2026
+Results reported at Thu Feb 26 15:10:11 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_jit1
+#BSUB -q hpc
+#BSUB -n 1
+#BSUB -W 00:30
+#BSUB -R "rusage[mem=6GB]"
+#BSUB -o ../results/jit1_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd ../src
+python3 -u jit_jacobi.py 20
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   66.06 sec.
+    Max Memory :                                 101 MB
+    Average Memory :                             89.67 MB
+    Total Requested Memory :                     6144.00 MB
+    Delta Memory :                               6043.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                5
+    Run time :                                   124 sec.
+    Turnaround time :                            81 sec.
+
+The output (if any) is above this job summary.
+

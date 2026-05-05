@@ -1,0 +1,53 @@
+Loaded module: cuda/11.8
+Total runtime (all buildings): 1313.20 seconds
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27949352: <wall_full> in cluster <dcc> Done
+
+Job <wall_full> was submitted from host <n-62-30-1> by user <s225676> in cluster <dcc> at Wed Mar  4 13:39:35 2026
+Job was executed on host(s) <20*n-62-21-91>, in queue <hpc>, as user <s225676> in cluster <dcc> at Wed Mar  4 13:39:37 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Wed Mar  4 13:39:37 2026
+Terminated at Wed Mar  4 14:01:46 2026
+Results reported at Wed Mar  4 14:01:46 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_full
+#BSUB -q hpc
+#BSUB -n 20
+#BSUB -W 02:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=12GB]"
+#BSUB -o ../results/full_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd ../src
+python3 -u full_run_jit_dynamic.py 20
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   25694.71 sec.
+    Max Memory :                                 1376 MB
+    Average Memory :                             1248.67 MB
+    Total Requested Memory :                     245760.00 MB
+    Delta Memory :                               244384.00 MB
+    Max Swap :                                   -
+    Max Processes :                              24
+    Max Threads :                                28
+    Run time :                                   1329 sec.
+    Turnaround time :                            1331 sec.
+
+The output (if any) is above this job summary.
+

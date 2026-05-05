@@ -1,0 +1,38 @@
+/bin/bash: line 1: jobs/run_cuda.sh: Permission denied
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28171250: <NONAME> in cluster <dcc> Exited
+
+Job <NONAME> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 14:31:37 2026
+Job was executed on host(s) <n-62-11-66>, in queue <hpc>, as user <s225676> in cluster <dcc> at Thu Apr  9 14:31:38 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 14:31:38 2026
+Terminated at Thu Apr  9 14:31:45 2026
+Results reported at Thu Apr  9 14:31:45 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+jobs/run_cuda.sh
+------------------------------------------------------------
+
+Exited with exit code 126.
+
+Resource usage summary:
+
+    CPU time :                                   0.45 sec.
+    Max Memory :                                 2 MB
+    Average Memory :                             1.33 MB
+    Total Requested Memory :                     1024.00 MB
+    Delta Memory :                               1022.00 MB
+    Max Swap :                                   -
+    Max Processes :                              1
+    Max Threads :                                1
+    Run time :                                   7 sec.
+    Turnaround time :                            8 sec.
+
+The output (if any) is above this job summary.
+

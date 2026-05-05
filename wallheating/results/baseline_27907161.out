@@ -1,0 +1,51 @@
+Loaded module: cuda/11.8
+N=20, total_seconds=136.5065, per_instance=6.8253
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27907161: <wall_base> in cluster <dcc> Done
+
+Job <wall_base> was submitted from host <n-62-30-2> by user <s225676> in cluster <dcc> at Wed Feb 25 14:50:54 2026
+Job was executed on host(s) <n-62-11-65>, in queue <hpc>, as user <s225676> in cluster <dcc> at Wed Feb 25 14:50:55 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Wed Feb 25 14:50:55 2026
+Terminated at Wed Feb 25 14:53:13 2026
+Results reported at Wed Feb 25 14:53:13 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_base
+#BSUB -q hpc
+#BSUB -n 1
+#BSUB -W 00:20
+#BSUB -R "rusage[mem=4GB]"
+#BSUB -o ../results/baseline_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+python3 -u ../src/baseline.py 20
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   137.33 sec.
+    Max Memory :                                 38 MB
+    Average Memory :                             38.00 MB
+    Total Requested Memory :                     4096.00 MB
+    Delta Memory :                               4058.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                5
+    Run time :                                   163 sec.
+    Turnaround time :                            139 sec.
+
+The output (if any) is above this job summary.
+

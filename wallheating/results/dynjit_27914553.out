@@ -1,0 +1,73 @@
+Loaded module: cuda/11.8
+=== Running DYN+JIT N=60 P=1 CHUNK=1 ===
+DYN+JIT N=60, P=1, chunksize=1, total_seconds=250.9894, per_instance=4.1832
+=== Running DYN+JIT N=60 P=2 CHUNK=1 ===
+DYN+JIT N=60, P=2, chunksize=1, total_seconds=127.7538, per_instance=2.1292
+=== Running DYN+JIT N=60 P=4 CHUNK=1 ===
+DYN+JIT N=60, P=4, chunksize=1, total_seconds=65.3155, per_instance=1.0886
+=== Running DYN+JIT N=60 P=8 CHUNK=1 ===
+DYN+JIT N=60, P=8, chunksize=1, total_seconds=35.5829, per_instance=0.5930
+=== Running DYN+JIT N=60 P=12 CHUNK=1 ===
+DYN+JIT N=60, P=12, chunksize=1, total_seconds=24.1235, per_instance=0.4021
+=== Running DYN+JIT N=60 P=16 CHUNK=1 ===
+DYN+JIT N=60, P=16, chunksize=1, total_seconds=21.3106, per_instance=0.3552
+=== Running DYN+JIT N=60 P=20 CHUNK=1 ===
+DYN+JIT N=60, P=20, chunksize=1, total_seconds=20.2548, per_instance=0.3376
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27914553: <wall_dynjit> in cluster <dcc> Done
+
+Job <wall_dynjit> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Feb 26 15:28:23 2026
+Job was executed on host(s) <20*n-62-12-3>, in queue <hpc>, as user <s225676> in cluster <dcc> at Thu Feb 26 15:28:24 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Thu Feb 26 15:28:24 2026
+Terminated at Thu Feb 26 15:37:36 2026
+Results reported at Thu Feb 26 15:37:36 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_dynjit
+#BSUB -q hpc
+#BSUB -n 20
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=10GB]"
+#BSUB -o ../results/dynjit_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd ../src
+
+N=60
+CHUNK=1
+
+for P in 1 2 4 8 12 16 20; do
+  echo "=== Running DYN+JIT N=$N P=$P CHUNK=$CHUNK ==="
+  python3 -u mp_dynamic_jit.py $N $P $CHUNK
+done
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   1780.59 sec.
+    Max Memory :                                 898 MB
+    Average Memory :                             430.33 MB
+    Total Requested Memory :                     204800.00 MB
+    Delta Memory :                               203902.00 MB
+    Max Swap :                                   -
+    Max Processes :                              24
+    Max Threads :                                28
+    Run time :                                   609 sec.
+    Turnaround time :                            553 sec.
+
+The output (if any) is above this job summary.
+

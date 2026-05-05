@@ -1,0 +1,56 @@
+Loaded module: cuda/11.8
+CuPy-opt  N=10, total_seconds=14.2252, per_instance=1.4225
+CuPy-opt  N=20, total_seconds=35.2651, per_instance=1.7633
+CuPy-opt  N=30, total_seconds=46.5010, per_instance=1.5500
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28174412: <wall_cupy_opt> in cluster <dcc> Done
+
+Job <wall_cupy_opt> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 16:48:01 2026
+Job was executed on host(s) <4*n-62-20-14>, in queue <gpuv100>, as user <s225676> in cluster <dcc> at Thu Apr  9 16:48:01 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 16:48:01 2026
+Terminated at Thu Apr  9 16:49:42 2026
+Results reported at Thu Apr  9 16:49:42 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_cupy_opt
+#BSUB -q gpuv100
+#BSUB -n 4
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8192MB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -o /zhome/df/c/188675/hpc_ex1/wallheating/results/cupy_opt_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd /zhome/df/c/188675/hpc_ex1/wallheating/src
+python3 -u cupy_jacobi_optimized.py
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   98.67 sec.
+    Max Memory :                                 125 MB
+    Average Memory :                             125.00 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               32643.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                9
+    Run time :                                   101 sec.
+    Turnaround time :                            101 sec.
+
+The output (if any) is above this job summary.
+

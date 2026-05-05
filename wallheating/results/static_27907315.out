@@ -1,0 +1,71 @@
+Loaded module: cuda/11.8
+=== Running STATIC N=60 P=1 ===
+STATIC N=60, P=1, total_seconds=458.4799, per_instance=7.6413
+=== Running STATIC N=60 P=2 ===
+STATIC N=60, P=2, total_seconds=255.1649, per_instance=4.2527
+=== Running STATIC N=60 P=4 ===
+STATIC N=60, P=4, total_seconds=145.4285, per_instance=2.4238
+=== Running STATIC N=60 P=8 ===
+STATIC N=60, P=8, total_seconds=86.6203, per_instance=1.4437
+=== Running STATIC N=60 P=12 ===
+STATIC N=60, P=12, total_seconds=68.1432, per_instance=1.1357
+=== Running STATIC N=60 P=16 ===
+STATIC N=60, P=16, total_seconds=50.1230, per_instance=0.8354
+=== Running STATIC N=60 P=20 ===
+STATIC N=60, P=20, total_seconds=44.3474, per_instance=0.7391
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27907315: <wall_static> in cluster <dcc> Done
+
+Job <wall_static> was submitted from host <n-62-30-3> by user <s225676> in cluster <dcc> at Wed Feb 25 15:14:30 2026
+Job was executed on host(s) <20*n-62-11-66>, in queue <hpc>, as user <s225676> in cluster <dcc> at Wed Feb 25 15:14:31 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Wed Feb 25 15:14:31 2026
+Terminated at Wed Feb 25 15:33:03 2026
+Results reported at Wed Feb 25 15:33:03 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_static
+#BSUB -q hpc
+#BSUB -n 20
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -o ../results/static_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd ../src
+
+N=60
+for P in 1 2 4 8 12 16 20; do
+  echo "=== Running STATIC N=$N P=$P ==="
+  python3 -u mp_static.py $N $P
+done
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   4002.05 sec.
+    Max Memory :                                 205 MB
+    Average Memory :                             102.44 MB
+    Total Requested Memory :                     163840.00 MB
+    Delta Memory :                               163635.00 MB
+    Max Swap :                                   -
+    Max Processes :                              24
+    Max Threads :                                28
+    Run time :                                   1113 sec.
+    Turnaround time :                            1113 sec.
+
+The output (if any) is above this job summary.
+

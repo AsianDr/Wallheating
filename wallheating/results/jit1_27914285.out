@@ -1,0 +1,55 @@
+Loaded module: cuda/11.8
+  File "/zhome/df/c/188675/hpc_ex1/wallheating/src/jit_jacobi.py", line 84
+    main()1~import sys, time
+          ^
+SyntaxError: invalid syntax
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27914285: <wall_jit1> in cluster <dcc> Exited
+
+Job <wall_jit1> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Feb 26 14:52:32 2026
+Job was executed on host(s) <n-62-11-62>, in queue <hpc>, as user <s225676> in cluster <dcc> at Thu Feb 26 14:52:32 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Thu Feb 26 14:52:32 2026
+Terminated at Thu Feb 26 14:52:34 2026
+Results reported at Thu Feb 26 14:52:34 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_jit1
+#BSUB -q hpc
+#BSUB -n 1
+#BSUB -W 00:30
+#BSUB -R "rusage[mem=6GB]"
+#BSUB -o ../results/jit1_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd ../src
+python3 -u jit_jacobi.py 20
+
+------------------------------------------------------------
+
+Exited with exit code 1.
+
+Resource usage summary:
+
+    CPU time :                                   0.96 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     6144.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   27 sec.
+    Turnaround time :                            2 sec.
+
+The output (if any) is above this job summary.
+

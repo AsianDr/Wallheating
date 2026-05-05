@@ -1,0 +1,81 @@
+Loaded module: cuda/11.8
+No Nvidia-GPUs found in this machine, please use a GPU-node
+
+
+
+Loading cuda/11.8
+  ERROR: Module evaluation aborted
+Done profiling building 10000
+Wrote profile results to profile_jacobi.py.lprof
+Timer unit: 1e-06 s
+
+Total time: 4.0389 s
+File: profile_jacobi.py
+Function: jacobi_numpy at line 16
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    16                                           @profile
+    17                                           def jacobi_numpy(u0, interior_mask, max_iter, atol):
+    18         1        950.4    950.4      0.0      u = u0.copy()
+    19      3599       1849.0      0.5      0.0      for _ in range(max_iter):
+    20      3599    1966338.8    546.4     48.7          u_new = 0.25 * (u[1:-1, :-2] + u[1:-1, 2:] + u[:-2, 1:-1] + u[2:, 1:-1])
+    21      3599     570229.4    158.4     14.1          new_vals = u_new[interior_mask]
+    22      3599     584680.8    162.5     14.5          old_vals = u[1:-1, 1:-1][interior_mask]
+    23      3599     305583.8     84.9      7.6          delta = np.max(np.abs(old_vals - new_vals))
+    24      3599     587199.6    163.2     14.5          u[1:-1, 1:-1][interior_mask] = new_vals
+    25      3599      22062.0      6.1      0.5          if delta < atol:
+    26         1          1.1      1.1      0.0              break
+    27         1          0.3      0.3      0.0      return u
+
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28171104: <wall_profile> in cluster <dcc> Done
+
+Job <wall_profile> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 14:27:39 2026
+Job was executed on host(s) <n-62-11-67>, in queue <hpc>, as user <s225676> in cluster <dcc> at Thu Apr  9 14:27:39 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 14:27:39 2026
+Terminated at Thu Apr  9 14:28:00 2026
+Results reported at Thu Apr  9 14:28:00 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_profile
+#BSUB -q hpc
+#BSUB -n 1
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8192MB]"
+#BSUB -o /zhome/df/c/188675/hpc_ex1/wallheating/results/profile_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd /zhome/df/c/188675/hpc_ex1/wallheating/src
+kernprof -l -v profile_jacobi.py
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   5.48 sec.
+    Max Memory :                                 23 MB
+    Average Memory :                             23.00 MB
+    Total Requested Memory :                     8192.00 MB
+    Delta Memory :                               8169.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                5
+    Run time :                                   20 sec.
+    Turnaround time :                            21 sec.
+
+The output (if any) is above this job summary.
+

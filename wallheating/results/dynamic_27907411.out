@@ -1,0 +1,73 @@
+Loaded module: cuda/11.8
+=== Running DYNAMIC N=60 P=1 CHUNK=1 ===
+DYNAMIC N=60, P=1, chunksize=1, total_seconds=454.0516, per_instance=7.5675
+=== Running DYNAMIC N=60 P=2 CHUNK=1 ===
+DYNAMIC N=60, P=2, chunksize=1, total_seconds=229.5407, per_instance=3.8257
+=== Running DYNAMIC N=60 P=4 CHUNK=1 ===
+DYNAMIC N=60, P=4, chunksize=1, total_seconds=114.8757, per_instance=1.9146
+=== Running DYNAMIC N=60 P=8 CHUNK=1 ===
+DYNAMIC N=60, P=8, chunksize=1, total_seconds=65.1445, per_instance=1.0857
+=== Running DYNAMIC N=60 P=12 CHUNK=1 ===
+DYNAMIC N=60, P=12, chunksize=1, total_seconds=50.4455, per_instance=0.8408
+=== Running DYNAMIC N=60 P=16 CHUNK=1 ===
+DYNAMIC N=60, P=16, chunksize=1, total_seconds=42.1166, per_instance=0.7019
+=== Running DYNAMIC N=60 P=20 CHUNK=1 ===
+DYNAMIC N=60, P=20, chunksize=1, total_seconds=38.8446, per_instance=0.6474
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27907411: <wall_dyn> in cluster <dcc> Done
+
+Job <wall_dyn> was submitted from host <n-62-30-1> by user <s225676> in cluster <dcc> at Wed Feb 25 15:43:29 2026
+Job was executed on host(s) <20*n-62-11-69>, in queue <hpc>, as user <s225676> in cluster <dcc> at Wed Feb 25 15:43:30 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating/jobs> was used as the working directory.
+Started at Wed Feb 25 15:43:30 2026
+Terminated at Wed Feb 25 16:00:09 2026
+Results reported at Wed Feb 25 16:00:09 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_dyn
+#BSUB -q hpc
+#BSUB -n 20
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -o ../results/dynamic_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd ../src
+
+N=60
+CHUNK=1
+
+for P in 1 2 4 8 12 16 20; do
+  echo "=== Running DYNAMIC N=$N P=$P CHUNK=$CHUNK ==="
+  python3 -u mp_dynamic.py $N $P $CHUNK
+done
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   3573.56 sec.
+    Max Memory :                                 206 MB
+    Average Memory :                             98.44 MB
+    Total Requested Memory :                     163840.00 MB
+    Delta Memory :                               163634.00 MB
+    Max Swap :                                   -
+    Max Processes :                              24
+    Max Threads :                                28
+    Run time :                                   1055 sec.
+    Turnaround time :                            1000 sec.
+
+The output (if any) is above this job summary.
+

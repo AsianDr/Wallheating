@@ -1,0 +1,54 @@
+Loaded module: cuda/11.8
+/zhome/df/c/188675/.lsbatch/1775743601.28173170.shell: line 15: 1815807 Segmentation fault      python3 -u cuda_jacobi.py
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28173170: <wall_cuda> in cluster <dcc> Exited
+
+Job <wall_cuda> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 16:06:41 2026
+Job was executed on host(s) <4*n-62-20-6>, in queue <gpuv100>, as user <s225676> in cluster <dcc> at Thu Apr  9 16:06:41 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 16:06:41 2026
+Terminated at Thu Apr  9 16:06:47 2026
+Results reported at Thu Apr  9 16:06:47 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J wall_cuda
+#BSUB -q gpuv100
+#BSUB -n 4
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8192MB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -o /zhome/df/c/188675/hpc_ex1/wallheating/results/cuda_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+cd /zhome/df/c/188675/hpc_ex1/wallheating/src
+python3 -u cuda_jacobi.py
+
+------------------------------------------------------------
+
+Exited with exit code 139.
+
+Resource usage summary:
+
+    CPU time :                                   1.47 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   6 sec.
+    Turnaround time :                            6 sec.
+
+The output (if any) is above this job summary.
+

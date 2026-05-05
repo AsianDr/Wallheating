@@ -1,0 +1,38 @@
+/bin/bash: line 1: jobs/run_cupy.sh: Permission denied
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28171299: <NONAME> in cluster <dcc> Exited
+
+Job <NONAME> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 14:32:57 2026
+Job was executed on host(s) <n-62-11-64>, in queue <hpc>, as user <s225676> in cluster <dcc> at Thu Apr  9 14:32:58 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 14:32:58 2026
+Terminated at Thu Apr  9 14:32:59 2026
+Results reported at Thu Apr  9 14:32:59 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+jobs/run_cupy.sh
+------------------------------------------------------------
+
+Exited with exit code 126.
+
+Resource usage summary:
+
+    CPU time :                                   0.37 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     1024.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   1 sec.
+    Turnaround time :                            2 sec.
+
+The output (if any) is above this job summary.
+

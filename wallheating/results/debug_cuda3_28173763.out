@@ -1,0 +1,95 @@
+Loaded module: cuda/11.8
+/dtu/projects/02613_2024/conda/miniconda3/envs/02613/lib/python3.11/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/zhome/df/c/188675/.lsbatch/1775744851.28173763.shell: line 37: 1824383 Segmentation fault      python3 -c "
+import os
+os.environ['NUMBA_CUDA_USE_NVIDIA_BINDING'] = '0'
+from numba import cuda
+import numpy as np
+
+@cuda.jit
+def test_kernel(x):
+    i = cuda.grid(1)
+    if i < x.shape[0]:
+        x[i] *= 2.0
+
+arr = np.ones(32, dtype=np.float32)
+d_arr = cuda.to_device(arr)
+test_kernel[1, 32](d_arr)
+cuda.synchronize()
+print('Simple kernel OK:', d_arr.copy_to_host()[:4])
+" 2>&1
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28173763: <cuda_debug3> in cluster <dcc> Exited
+
+Job <cuda_debug3> was submitted from host <n-62-27-17> by user <s225676> in cluster <dcc> at Thu Apr  9 16:27:31 2026
+Job was executed on host(s) <4*n-62-20-6>, in queue <gpuv100>, as user <s225676> in cluster <dcc> at Thu Apr  9 16:27:32 2026
+</zhome/df/c/188675> was used as the home directory.
+</zhome/df/c/188675/hpc_ex1/wallheating> was used as the working directory.
+Started at Thu Apr  9 16:27:32 2026
+Terminated at Thu Apr  9 16:27:36 2026
+Results reported at Thu Apr  9 16:27:36 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J cuda_debug3
+#BSUB -q gpuv100
+#BSUB -n 4
+#BSUB -W 00:10
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8192MB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -o /zhome/df/c/188675/hpc_ex1/wallheating/results/debug_cuda3_%J.out
+
+source /dtu/projects/02613_2024/conda/conda_init.sh
+conda activate 02613
+
+export NUMBA_CUDA_USE_NVIDIA_BINDING=0
+export NUMBA_ENABLE_CUDASIM=0
+export CUDA_VISIBLE_DEVICES=0
+
+cd /zhome/df/c/188675/hpc_ex1/wallheating/src
+
+python3 -c "
+import os
+os.environ['NUMBA_CUDA_USE_NVIDIA_BINDING'] = '0'
+from numba import cuda
+import numpy as np
+
+@cuda.jit
+def test_kernel(x):
+    i = cuda.grid(1)
+    if i < x.shape[0]:
+        x[i] *= 2.0
+
+arr = np.ones(32, dtype=np.float32)
+d_arr = cuda.to_device(arr)
+test_kernel[1, 32](d_arr)
+cuda.synchronize()
+print('Simple kernel OK:', d_arr.copy_to_host()[:4])
+" 2>&1
+
+------------------------------------------------------------
+
+Exited with exit code 139.
+
+Resource usage summary:
+
+    CPU time :                                   1.71 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   4 sec.
+    Turnaround time :                            5 sec.
+
+The output (if any) is above this job summary.
+
